@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #070d19;
+  --bg-soft: #0a1326;
+  --panel: rgba(8, 19, 40, 0.72);
+  --panel-strong: rgba(10, 20, 44, 0.92);
+  --border: rgba(29, 75, 142, 0.5);
+  --text: #d9e8ff;
+  --muted: #7f99be;
+  --accent: #00d5ff;
+  --accent-soft: rgba(0, 213, 255, 0.2);
+  --success: #22c55e;
+  --danger: #ef4444;
+}
+
+.theme-amber {
+  --border: rgba(164, 79, 19, 0.45);
+  --accent: #ff8f33;
+  --accent-soft: rgba(255, 143, 51, 0.23);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27334d;
+  border-radius: 999px;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(0, 213, 255, 0.13), transparent 28%),
+    radial-gradient(circle at 88% 16%, rgba(24, 83, 255, 0.14), transparent 31%),
+    var(--bg);
+}
+
+.theme-amber.app-shell {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(255, 143, 51, 0.13), transparent 28%),
+    radial-gradient(circle at 88% 16%, rgba(220, 38, 38, 0.13), transparent 31%),
+    var(--bg);
+}
+
+.app-shell::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(58, 100, 160, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(58, 100, 160, 0.08) 1px, transparent 1px);
+  background-size: 42px 42px;
+  opacity: 0.45;
+}
+
+.hud-panel {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+    0 14px 38px rgba(0, 0, 0, 0.35);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.hud-title {
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.accent-glow {
+  box-shadow: 0 0 0 1px var(--accent-soft), 0 0 28px rgba(0, 0, 0, 0.28);
+}
